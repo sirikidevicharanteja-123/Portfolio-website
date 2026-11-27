@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siriki Devi Charan Teja | AI & Software Developer</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            925: '#0b1120',
+                            950: '#070b14',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & glassmorphism utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: radial-gradient(circle, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-600/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-70 dark:opacity-100"></div>
+    </div>
+
+    <!-- Sticky Glass Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Monogram & Name -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-base shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        SD
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            Charan Teja
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            AI &amp; Software Dev
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Home</a>
+                    <a href="#skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Skills</a>
+                    <a href="#projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Projects</a>
+                    <a href="#education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Education &amp; Certs</a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Hamburger -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark/Light Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-800 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium shadow-md shadow-indigo-600/20 transition-all">
+                        <span>Hire / Connect</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Skills &amp; Stack</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Featured Projects</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Education &amp; Credentials</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-20 sm:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Intro & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs sm:text-sm font-mono font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Visakhapatnam, India &bull; Open to AI/ML &amp; SWE Roles</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Hello, I&apos;m
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                            Siriki Devi <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">Charan Teja</span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-semibold text-slate-700 dark:text-slate-200 pt-1">
+                            Aspiring AI &amp; Software Developer <span class="text-indigo-500 mx-1">|</span> AI/ML Enthusiast <span class="text-indigo-500 mx-1">|</span> Hackathon Builder
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Passionate about building practical AI/ML and software solutions, participating in hackathons to solve real-world problems, and continuously exploring emerging technologies through hands-on innovation.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-600/25 hover:shadow-indigo-500/40 transition-all">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>View Projects</span>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                            <i class="fa-regular fa-paper-plane text-indigo-500"></i>
+                            <span>Contact Me</span>
+                        </a>
+                    </div>
+
+                    <!-- Direct Social & Contact Strip -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 hover:bg-indigo-500/10 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 text-slate-700 dark:text-slate-300 hover:text-indigo-500 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-brands fa-github text-base"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com/in/siriki-devi-charan-teja-34aa9433a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 hover:bg-indigo-500/10 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 text-slate-700 dark:text-slate-300 hover:text-indigo-500 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-brands fa-linkedin text-base text-sky-500"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="mailto:sirikidevicharanteja@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 hover:bg-indigo-500/10 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 text-slate-700 dark:text-slate-300 hover:text-indigo-500 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-solid fa-envelope text-base text-indigo-400"></i>
+                            <span>sirikidevicharanteja@gmail.com</span>
+                        </a>
+                        <a href="tel:+917416060133" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 hover:bg-indigo-500/10 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 text-slate-700 dark:text-slate-300 hover:text-indigo-500 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-solid fa-phone text-sm text-emerald-400"></i>
+                            <span>+91 7416060133</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Photo Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 sm:w-80 md:w-96 animate-float">
+                        <!-- Gradient Glow Frame -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-indigo-600 via-purple-500 to-cyan-400 rounded-3xl blur-md opacity-60"></div>
+
+                        <!-- Main Photo Container -->
+                        <div class="relative bg-white dark:bg-slate-900 p-3 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+                            <div class="relative overflow-hidden rounded-2xl aspect-[4/4.3] bg-slate-800">
+                                <img
+                                    src="profile_photo.jpeg"
+                                    alt="Siriki Devi Charan Teja"
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x650/1e293b/a5b4fc?text=Siriki+Devi+Charan+Teja';"
+                                >
+                                <!-- Subtle Bottom Gradient Overlay -->
+                                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent flex items-end p-4">
+                                    <div class="flex items-center justify-between w-full text-white">
+                                        <div>
+                                            <p class="text-xs font-mono text-cyan-300">B.Tech &bull; 8.5 CGPA</p>
+                                            <p class="text-sm font-semibold">Raghu Engineering College</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/30 backdrop-blur-md border border-indigo-400/40 text-xs font-mono">
+                                            AI / ML
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Highlight Stats Bar -->
+                            <div class="grid grid-cols-3 gap-2 pt-3 text-center">
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
+                                    <p class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-400">8.5</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">B.Tech CGPA</p>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
+                                    <p class="text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-400">IIT Patna</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">AI/ML Trained</p>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
+                                    <p class="text-sm sm:text-base font-bold text-purple-600 dark:text-purple-400">RAG &amp; ML</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Core Focus</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION ==================== -->
+        <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                        01 / Technical Arsenal
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Skills &amp; Technologies
+                    </h2>
+                </div>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
+                    Filter across core domains from Generative AI agents and RAG pipelines to classical Machine Learning and data engineering.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div id="skill-filters" class="flex flex-wrap gap-2 mb-8">
+                <button data-filter="all" class="skill-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all">
+                    All Domains (6)
+                </button>
+                <button data-filter="genai" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+                    Generative AI
+                </button>
+                <button data-filter="ml" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+                    Machine Learning
+                </button>
+                <button data-filter="analytics" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+                    Data Analytics
+                </button>
+                <button data-filter="frameworks" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+                    Libraries &amp; Frameworks
+                </button>
+                <button data-filter="languages" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+                    Languages &amp; Databases
+                </button>
+            </div>
+
+            <!-- Categorized Skill Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Programming Languages -->
+                <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Programming Languages</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Core Foundations</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Generative AI -->
+                <div data-category="genai" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 shadow-sm hover:shadow-xl hover:shadow-purple-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Generative AI</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">LLM Systems &amp; Agents</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">LLMs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Prompt Engineering</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">RAG</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Embeddings</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Semantic Search</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">AI Agents</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Machine Learning -->
+                <div data-category="ml" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Machine Learning</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Predictive Modeling</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Regression</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Classification</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Decision Trees</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Random Forest</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Model Evaluation</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Data Analytics -->
+                <div data-category="analytics" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Data Analytics</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Insights &amp; Wrangling</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">EDA</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Cleaning</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Preprocessing</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Visualization</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Libraries & Frameworks -->
+                <div data-category="frameworks" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Libraries &amp; Frameworks</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Orchestration &amp; APIs</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">LangGraph</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">FastAPI</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Streamlit</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">NumPy</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">pandas</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Matplotlib</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Seaborn</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Scikit-learn</span>
+                    </div>
+                </div>
+
+                <!-- Card 6: Databases & Tools -->
+                <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 shadow-sm hover:shadow-xl hover:shadow-amber-500/5 transition-all">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Databases &amp; Tools</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Storage &amp; DevOps</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">SQLite</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">MongoDB</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">ChromaDB</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Git &amp; GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Docker</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Jupyter Notebook</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Google Colab</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+        <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                        02 / Selected Work
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                        Featured Projects
+                    </h2>
+                </div>
+                <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <span>Explore all repositories on GitHub</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project 1: Zepto Data & AI Platform -->
+                <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 shadow-lg hover:shadow-2xl hover:shadow-indigo-500/10 transition-all overflow-hidden">
+                    <div>
+                        <!-- Decorative Visual Header -->
+                        <div class="relative h-48 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-indigo-500/20 blur-2xl"></div>
+                            <div class="absolute right-6 bottom-4 text-indigo-400/20 text-7xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-mono">
+                                    Capstone AI/ML Platform
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
+                                    09/2026 &ndash; 09/2026
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                                    Zepto Data &amp; AI Platform
+                                </h3>
+                                <p class="text-xs sm:text-sm text-indigo-200/90 mt-1">
+                                    End-to-End Data Engineering, Machine Learning &amp; GenAI Support Assistant
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Architecture Highlights -->
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-server"></i>
+                                    </span>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-slate-900 dark:text-white">Data Engineering Pipeline:</strong> Automated web scraping, data cleaning, currency conversion, and normalized SQLite database management.
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-chart-pie"></i>
+                                    </span>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-slate-900 dark:text-white">Machine Learning Analytics:</strong> Exploratory data analysis, visualization, predictive modeling, and model evaluation using the Titanic dataset.
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-6 h-6 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-comments"></i>
+                                    </span>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-slate-900 dark:text-white">GenAI Support Assistant:</strong> Retrieval-Augmented Generation (RAG) system built with ChromaDB, LangGraph, and FastAPI for context-aware, policy-based responses.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tech Stack Tags -->
+                            <div class="pt-3 flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">LangGraph</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">FastAPI</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">ChromaDB</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">SQLite</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Scikit-learn</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Pandas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions Footer -->
+                    <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="openProjectModal('zepto')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Architecture Details</span>
+                        </button>
+                        <a href="https://github.com/sirikidevicharanteja-123/zepto-data-ai-capstone" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Source Code</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Tourism Hub -->
+                <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10 transition-all overflow-hidden">
+                    <div>
+                        <!-- Decorative Visual Header -->
+                        <div class="relative h-48 bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950 p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-500/20 blur-2xl"></div>
+                            <div class="absolute right-6 bottom-4 text-cyan-400/20 text-7xl">
+                                <i class="fa-solid fa-earth-asia"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-mono">
+                                    Frontend Web Platform
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
+                                    07/2025 &ndash; 08/2025
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                                    Tourism Hub
+                                </h3>
+                                <p class="text-xs sm:text-sm text-cyan-200/90 mt-1">
+                                    Travel Destination Exploration Web Platform
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Highlights -->
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-map-location-dot"></i>
+                                    </span>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-slate-900 dark:text-white">Destination Discovery:</strong> Developed a responsive tourism website showcasing popular travel destinations and curated tourist attractions.
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-6 h-6 rounded-lg bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-mobile-screen-button"></i>
+                                    </span>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-slate-900 dark:text-white">Responsive UI &amp; Visual Experience:</strong> Designed an intuitive interface with destination-focused storytelling, rich imagery, and mobile-first responsive layouts to enhance travel browsing.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tech Stack Tags -->
+                            <div class="pt-3 flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Bootstrap</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Responsive Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions Footer -->
+                    <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="openProjectModal('tourism')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Project Overview</span>
+                        </button>
+                        <a href="https://github.com/sirikidevicharanteja-123/Tourism-Hub" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Source Code</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION, CERTIFICATIONS & TRAINING ==================== -->
+        <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-12">
+                <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                    03 / Academic &amp; Professional Growth
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    Education, Training &amp; Credentials
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left Column: Education Timeline -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Academic Background</h3>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-indigo-500/30 space-y-6">
+                        <!-- B.Tech -->
+                        <div class="relative p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-medium">
+                                    08/2024 &ndash; Present
+                                </span>
+                                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                                    8.5 CGPA
+                                </span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                Bachelor of Technology (B.Tech)
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                Raghu Engineering College, Visakhapatnam
+                            </p>
+                        </div>
+
+                        <!-- Intermediate -->
+                        <div class="relative p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    08/2022 &ndash; 04/2024
+                                </span>
+                                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                                    93.2%
+                                </span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                Intermediate (10+2)
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                Sri Chaitanya Jr College, Visakhapatnam
+                            </p>
+                        </div>
+
+                        <!-- Secondary School -->
+                        <div class="relative p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-purple-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    07/2022
+                                </span>
+                                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                                    78.8%
+                                </span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                Secondary School (CBSE)
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                Sri Chaitanya Techno School, Visakhapatnam
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Specialized Training, Certificates & Languages -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                            <i class="fa-solid fa-award text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Training &amp; Certifications</h3>
+                    </div>
+
+                    <!-- IIT Patna Training Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-white to-purple-500/5 dark:from-indigo-950/50 dark:via-slate-900/90 dark:to-purple-950/30 border border-indigo-500/30 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-indigo-600 text-white">
+                                Structured Training
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                                03/2026 &ndash; 09/2026 &bull; Online
+                            </span>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2">
+                            Artificial Intelligence and Machine Learning
+                        </h4>
+                        <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                            Vishlesan i-HUB IIT Patna
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Completed structured training in Machine Learning concepts, algorithms, data preprocessing, model building, and evaluation, alongside hands-on exploration of emerging Generative AI technologies.
+                        </p>
+                    </div>
+
+                    <!-- Certificates Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-aws text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Certificate</p>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">
+                                    AWS AI Practitioner Challenge
+                                </h4>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-certificate text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Certificate</p>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">
+                                    Generative AI Mastermind
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Languages Card -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between flex-wrap gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-language"></i>
+                                </div>
+                                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Languages Known</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium">English</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium">Telugu</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium">Hindi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 lg:p-12 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Contact Info Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                                04 / Get In Touch
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                                Let&apos;s Build Something Intelligent Together
+                            </h2>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                Whether you&apos;re looking for an AI/ML intern, hackathon collaborator, or software developer, feel free to reach out directly.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Location -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Location</p>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">Visakhapatnam, India</p>
+                                </div>
+                            </div>
+
+                            <!-- Email with One-Click Copy -->
+                            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Email</p>
+                                        <a href="mailto:sirikidevicharanteja@gmail.com" class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-500 truncate block">
+                                            sirikidevicharanteja@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                                <button id="copy-email-btn" type="button" title="Copy Email Address" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-mono shrink-0 transition-all">
+                                    <i class="fa-regular fa-copy mr-1"></i>Copy
+                                </button>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Phone</p>
+                                    <a href="tel:+917416060133" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-500 transition-colors">
+                                        +91 7416060133
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Buttons -->
+                        <div class="pt-2 flex items-center gap-3">
+                            <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 text-white text-sm font-medium transition-all">
+                                <i class="fa-brands fa-github text-lg"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://linkedin.com/in/siriki-devi-charan-teja-34aa9433a" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium transition-all">
+                                <i class="fa-brands fa-linkedin text-lg"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Quick Message Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-4 p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Send a Quick Message</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">Your Name</label>
+                                    <input id="sender-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">Your Email</label>
+                                    <input id="sender-email" type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">Subject</label>
+                                <input id="sender-subject" type="text" required placeholder="AI/ML Internship / Project Collaboration" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-message" class="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Hi Charan, I came across your portfolio and would love to discuss..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Compose &amp; Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800/80 py-8 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                &copy; 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">Siriki Devi Charan Teja</span>. Built with clean code &amp; curiosity.
+            </p>
+            <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+                <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-indigo-500 transition-colors">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="https://linkedin.com/in/siriki-devi-charan-teja-34aa9433a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-indigo-500 transition-colors">
+                    <i class="fa-brands fa-linkedin text-lg"></i>
+                </a>
+                <a href="mailto:sirikidevicharanteja@gmail.com" aria-label="Email" class="hover:text-indigo-500 transition-colors">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE PROJECT ARCHITECTURE MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <span id="modal-badge" class="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-500 font-semibold">Architecture</span>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 sm:p-8 space-y-5 max-h-[75vh] overflow-y-auto">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-medium shadow-xl border border-slate-700 dark:border-indigo-400">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-white"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Hidden textarea for safe fallback clipboard copying -->
+    <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // 1. Dark / Light Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            if (htmlEl.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-amber-400 text-base';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-indigo-600 text-base';
+            }
+        }
+        updateThemeIcon();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            updateThemeIcon();
+        });
+
+        // 2. Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+            });
+        });
+
+        // 3. Interactive Skills Domain Filter
+        const skillTabs = document.querySelectorAll('.skill-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        skillTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Reset active styles
+                skillTabs.forEach(t => {
+                    t.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+                    t.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+                });
+                tab.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+                tab.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+
+                const filter = tab.getAttribute('data-filter');
+                skillCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. Toast Notification Helper
+        const toastEl = document.getElementById('toast');
+        const toastMsgEl = document.getElementById('toast-message');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMsgEl.textContent = message;
+            toastEl.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // 5. One-Click Copy Email (using document.execCommand for reliable iframe compatibility)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const clipboardHelper = document.getElementById('clipboard-helper');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'sirikidevicharanteja@gmail.com';
+            clipboardHelper.value = email;
+            clipboardHelper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied: sirikidevicharanteja@gmail.com');
+            } catch (err) {
+                showToast('Email: sirikidevicharanteja@gmail.com');
+            }
+        });
+
+        // 6. Contact Form Submission (Client-Side Feedback + Mailto Launch)
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('sender-subject').value.trim();
+            const message = document.getElementById('sender-message').value.trim();
+
+            showToast('Opening your email client to send message...');
+            const mailtoUrl = `mailto:sirikidevicharanteja@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hi Charan,\n\n${message}\n\nBest regards,\n${name} (${email})`)}`;
+            setTimeout(() => {
+                window.location.href = mailtoUrl;
+            }, 500);
+        });
+
+        // 7. Project Architecture Detail Modal
+        const projectDetails = {
+            zepto: {
+                badge: '09/2026 – 09/2026 • Capstone AI/ML Platform',
+                title: 'Zepto Data & AI Platform',
+                subtitle: 'End-to-End Data Engineering, Machine Learning & GenAI Support Assistant',
+                repo: 'https://github.com/sirikidevicharanteja-123/zepto-data-ai-capstone',
+                modules: [
+                    {
+                        heading: '1. Data Engineering Pipeline',
+                        detail: 'Automated web scraping workflow paired with systematic data cleaning, currency conversion normalization, and structured storage inside a normalized SQLite relational database.'
+                    },
+                    {
+                        heading: '2. Machine Learning Analytics',
+                        detail: 'Conducted comprehensive Exploratory Data Analysis (EDA), statistical visualizations, feature preprocessing, predictive modeling, and rigorous model evaluation on the Titanic dataset.'
+                    },
+                    {
+                        heading: '3. GenAI Support Assistant (RAG)',
+                        detail: 'Engineered a Retrieval-Augmented Generation (RAG) assistant using ChromaDB vector embeddings, LangGraph agent orchestration, and a FastAPI backend to deliver accurate, policy-grounded responses.'
+                    }
+                ],
+                stack: ['Python', 'LangGraph', 'FastAPI', 'ChromaDB', 'SQLite', 'Scikit-learn', 'Pandas']
+            },
+            tourism: {
+                badge: '07/2025 – 08/2025 • Web Development',
+                title: 'Tourism Hub',
+                subtitle: 'Travel Destination Exploration Web Platform',
+                repo: 'https://github.com/sirikidevicharanteja-123/Tourism-Hub',
+                modules: [
+                    {
+                        heading: 'Destination Exploration Experience',
+                        detail: 'Built a dedicated travel discovery web platform highlighting popular destinations and key tourist attractions with clean visual hierarchy.'
+                    },
+                    {
+                        heading: 'Responsive Frontend Architecture',
+                        detail: 'Crafted mobile-first, responsive layouts using semantic HTML, custom CSS styling, and Bootstrap grid components for seamless cross-device browsing.'
+                    }
+                ],
+                stack: ['HTML5', 'CSS3', 'Bootstrap', 'Responsive UI']
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalBody = document.getElementById('modal-body');
+
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+
+            modalBadge.textContent = data.badge;
+            modalBody.innerHTML = `
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">${data.title}</h3>
+                    <p class="text-sm text-indigo-600 dark:text-indigo-400 font-medium mt-1">${data.subtitle}</p>
+                </div>
+                <div class="space-y-3">
+                    ${data.modules.map(m => `
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${m.heading}</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${m.detail}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.stack.map(tech => `<span class="px-3 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-xs font-mono">${tech}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Open GitHub Repository</span>
+                    </a>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 8. Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
