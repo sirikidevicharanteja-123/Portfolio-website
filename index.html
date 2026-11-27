@@ -58,9 +58,19 @@
             background: #6366f1;
         }
         .reveal {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .js-enabled .reveal {
             opacity: 0;
             transform: translateY(22px);
-            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .js-enabled .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
         .reveal.active {
             opacity: 1;
@@ -207,11 +217,12 @@
                         <div class="relative bg-white dark:bg-slate-900 p-3 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
                             <div class="relative overflow-hidden rounded-2xl aspect-[4/4.3] bg-slate-800">
                                 <img
-                                    src="profile_photo.jpeg"
-                                    alt="Siriki Devi Charan Teja"
-                                    class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/600x650/1e293b/a5b4fc?text=Siriki+Devi+Charan+Teja';"
-                                >
+                                        src="./profile_photo.jpeg"
+                                     alt="Siriki Devi Charan Teja"
+                                        class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                                        loading="eager"
+                                        decoding="async"
+                                />    >
                                 <!-- Subtle Bottom Gradient Overlay -->
                                 <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent flex items-end p-4">
                                     <div class="flex items-center justify-between w-full text-white">
@@ -247,342 +258,360 @@
             </div>
         </section>
 
-        <!-- ==================== SKILLS SECTION ==================== -->
-        <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+            <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                01 / Technical Arsenal
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Skills &amp; Technologies
+            </h2>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
+            Filter across core domains from Generative AI agents and RAG pipelines to classical Machine Learning and data engineering.
+        </p>
+    </div>
+
+    <!-- Interactive Filter Tabs -->
+    <div id="skill-filters" class="flex flex-wrap gap-2 mb-8">
+        <button data-filter="all" class="skill-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all">
+            All Domains (7)
+        </button>
+        <button data-filter="genai" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+            Generative AI
+        </button>
+        <button data-filter="ml" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+            Machine Learning
+        </button>
+        <button data-filter="analytics" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+            Data Analytics
+        </button>
+        <button data-filter="frameworks" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+            Libraries &amp; Frameworks
+        </button>
+        <button data-filter="languages" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
+            Languages &amp; Databases
+        </button>
+        <button data-filter="web" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 transition-all">
+            Web Development
+        </button>
+    </div>
+
+    <!-- Categorized Skill Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Programming Languages -->
+        <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-code"></i>
+                </div>
                 <div>
-                    <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
-                        01 / Technical Arsenal
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-                        Skills &amp; Technologies
-                    </h2>
-                </div>
-                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
-                    Filter across core domains from Generative AI agents and RAG pipelines to classical Machine Learning and data engineering.
-                </p>
-            </div>
-
-            <!-- Interactive Filter Tabs -->
-            <div id="skill-filters" class="flex flex-wrap gap-2 mb-8">
-                <button data-filter="all" class="skill-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all">
-                    All Domains (6)
-                </button>
-                <button data-filter="genai" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    Generative AI
-                </button>
-                <button data-filter="ml" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    Machine Learning
-                </button>
-                <button data-filter="analytics" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    Data Analytics
-                </button>
-                <button data-filter="frameworks" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    Libraries &amp; Frameworks
-                </button>
-                <button data-filter="languages" class="skill-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    Languages &amp; Databases
-                </button>
-            </div>
-
-            <!-- Categorized Skill Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1: Programming Languages -->
-                <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Programming Languages</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Core Foundations</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Python</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">SQL</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Generative AI -->
-                <div data-category="genai" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 shadow-sm hover:shadow-xl hover:shadow-purple-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Generative AI</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">LLM Systems &amp; Agents</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">LLMs</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Prompt Engineering</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">RAG</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Embeddings</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Semantic Search</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">AI Agents</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Machine Learning -->
-                <div data-category="ml" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Machine Learning</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Predictive Modeling</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Regression</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Classification</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Decision Trees</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Random Forest</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Model Evaluation</span>
-                    </div>
-                </div>
-
-                <!-- Card 4: Data Analytics -->
-                <div data-category="analytics" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Data Analytics</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Insights &amp; Wrangling</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">EDA</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Cleaning</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Preprocessing</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Visualization</span>
-                    </div>
-                </div>
-
-                <!-- Card 5: Libraries & Frameworks -->
-                <div data-category="frameworks" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-cubes"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Libraries &amp; Frameworks</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Orchestration &amp; APIs</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">LangGraph</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">FastAPI</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Streamlit</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">NumPy</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">pandas</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Matplotlib</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Seaborn</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Scikit-learn</span>
-                    </div>
-                </div>
-
-                <!-- Card 6: Databases & Tools -->
-                <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 shadow-sm hover:shadow-xl hover:shadow-amber-500/5 transition-all">
-                    <div class="flex items-center gap-3.5 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Databases &amp; Tools</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Storage &amp; DevOps</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">SQLite</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">MongoDB</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">ChromaDB</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Git &amp; GitHub</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Docker</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Jupyter Notebook</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Google Colab</span>
-                    </div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Programming Languages</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Core Foundations</p>
                 </div>
             </div>
-        </section>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">C</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Python</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">SQL</span>
+            </div>
+        </div>
 
-        <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
-        <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <!-- Card 2: Web Development -->
+        <div data-category="web" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 shadow-sm hover:shadow-xl hover:shadow-orange-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
                 <div>
-                    <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
-                        02 / Selected Work
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-                        Featured Projects
-                    </h2>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Web Development</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Frontend Technologies</p>
                 </div>
-                <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
-                    <span>Explore all repositories on GitHub</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 text-orange-700 dark:text-orange-300 text-xs sm:text-sm font-mono border border-orange-500/20">HTML5</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 text-orange-700 dark:text-orange-300 text-xs sm:text-sm font-mono border border-orange-500/20">CSS3</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 text-orange-700 dark:text-orange-300 text-xs sm:text-sm font-mono border border-orange-500/20">JavaScript</span>
+            </div>
+        </div>
+
+        <!-- Card 3: Generative AI -->
+        <div data-category="genai" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 shadow-sm hover:shadow-xl hover:shadow-purple-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Generative AI</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">LLM Systems &amp; Agents</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">LLMs</span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Prompt Engineering</span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">RAG</span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Embeddings</span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">Semantic Search</span>
+                <span class="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-mono border border-purple-500/20">AI Agents</span>
+            </div>
+        </div>
+
+        <!-- Card 4: Machine Learning -->
+        <div data-category="ml" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Machine Learning</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Predictive Modeling</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Regression</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Classification</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Decision Trees</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Random Forest</span>
+                <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono border border-cyan-500/20">Model Evaluation</span>
+            </div>
+        </div>
+
+        <!-- Card 5: Data Analytics -->
+        <div data-category="analytics" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Data Analytics</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Insights &amp; Wrangling</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">EDA</span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Cleaning</span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Preprocessing</span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono border border-emerald-500/20">Data Visualization</span>
+            </div>
+        </div>
+
+        <!-- Card 6: Libraries & Frameworks -->
+        <div data-category="frameworks" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Libraries &amp; Frameworks</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Orchestration &amp; APIs</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">LangGraph</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">FastAPI</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Streamlit</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">NumPy</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">pandas</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Matplotlib</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Seaborn</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Scikit-learn</span>
+            </div>
+        </div>
+
+        <!-- Card 7: Databases & Tools -->
+        <div data-category="languages" class="skill-card group p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 shadow-sm hover:shadow-xl hover:shadow-amber-500/5 transition-all">
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Databases &amp; Tools</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Storage &amp; DevOps</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">SQLite</span>
+                <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">MongoDB</span>
+                <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-mono border border-amber-500/20">ChromaDB</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Git &amp; GitHub</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Docker</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Jupyter Notebook</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono border border-slate-200/80 dark:border-slate-700/80">Google Colab</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+<section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+            <span class="inline-block font-mono text-xs sm:text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                02 / Selected Work
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Featured Projects
+            </h2>
+        </div>
+        <a href="https://github.com/sirikidevicharanteja-123" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+            <span>Explore all repositories on GitHub</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Project 1: Zepto Data & AI Platform -->
+        <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 shadow-lg hover:shadow-2xl hover:shadow-indigo-500/10 transition-all overflow-hidden">
+            <div>
+                <div class="relative h-48 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-6 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-indigo-500/20 blur-2xl"></div>
+                    <div class="absolute right-6 bottom-4 text-indigo-400/20 text-7xl">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="flex items-center justify-between relative z-10">
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-mono">
+                            Capstone AI/ML Platform
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
+                            09/2026 &ndash; 09/2026
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                            Zepto Data &amp; AI Platform
+                        </h3>
+                        <p class="text-xs sm:text-sm text-indigo-200/90 mt-1">
+                            End-to-End Data Engineering, Machine Learning &amp; GenAI Support Assistant
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 text-xs">
+                                <i class="fa-solid fa-server"></i>
+                            </span>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong class="text-slate-900 dark:text-white">Data Engineering Pipeline:</strong> Automated web scraping, data cleaning, currency conversion, and normalized SQLite database management.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </span>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong class="text-slate-900 dark:text-white">Machine Learning Analytics:</strong> Exploratory data analysis, visualization, predictive modeling, and model evaluation using the Titanic dataset.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 w-6 h-6 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 text-xs">
+                                <i class="fa-solid fa-comments"></i>
+                            </span>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong class="text-slate-900 dark:text-white">GenAI Support Assistant:</strong> Retrieval-Augmented Generation (RAG) system built with ChromaDB, LangGraph, and FastAPI for context-aware, policy-based responses.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Python</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">LangGraph</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">FastAPI</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">ChromaDB</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">SQLite</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Scikit-learn</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Pandas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="openProjectModal('zepto')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition-all">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Architecture Details</span>
+                </button>
+                <a href="https://github.com/sirikidevicharanteja-123/zepto-data-ai-capstone" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Source Code</span>
                 </a>
             </div>
+        </article>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Project 1: Zepto Data & AI Platform -->
-                <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 shadow-lg hover:shadow-2xl hover:shadow-indigo-500/10 transition-all overflow-hidden">
-                    <div>
-                        <!-- Decorative Visual Header -->
-                        <div class="relative h-48 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-6 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-indigo-500/20 blur-2xl"></div>
-                            <div class="absolute right-6 bottom-4 text-indigo-400/20 text-7xl">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
-                            <div class="flex items-center justify-between relative z-10">
-                                <span class="px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-mono">
-                                    Capstone AI/ML Platform
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
-                                    09/2026 &ndash; 09/2026
-                                </span>
-                            </div>
-                            <div class="relative z-10">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                                    Zepto Data &amp; AI Platform
-                                </h3>
-                                <p class="text-xs sm:text-sm text-indigo-200/90 mt-1">
-                                    End-to-End Data Engineering, Machine Learning &amp; GenAI Support Assistant
-                                </p>
-                            </div>
+        <!-- Project 2: Tourism Hub -->
+        <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10 transition-all overflow-hidden">
+            <div>
+                <div class="relative h-48 bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950 p-6 flex flex-col justify-between overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-500/20 blur-2xl"></div>
+                    <div class="absolute right-6 bottom-4 text-cyan-400/20 text-7xl">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <div class="flex items-center justify-between relative z-10">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-mono">
+                            Frontend Web Platform
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
+                            07/2025 &ndash; 08/2025
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                            Tourism Hub
+                        </h3>
+                        <p class="text-xs sm:text-sm text-cyan-200/90 mt-1">
+                            Travel Destination Exploration Web Platform
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </span>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong class="text-slate-900 dark:text-white">Destination Discovery:</strong> Developed a responsive tourism website showcasing popular travel destinations and curated tourist attractions.
+                            </p>
                         </div>
-
-                        <!-- Architecture Highlights -->
-                        <div class="p-6 sm:p-7 space-y-4">
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <span class="mt-1 w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 text-xs">
-                                        <i class="fa-solid fa-server"></i>
-                                    </span>
-                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        <strong class="text-slate-900 dark:text-white">Data Engineering Pipeline:</strong> Automated web scraping, data cleaning, currency conversion, and normalized SQLite database management.
-                                    </p>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
-                                        <i class="fa-solid fa-chart-pie"></i>
-                                    </span>
-                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        <strong class="text-slate-900 dark:text-white">Machine Learning Analytics:</strong> Exploratory data analysis, visualization, predictive modeling, and model evaluation using the Titanic dataset.
-                                    </p>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="mt-1 w-6 h-6 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 text-xs">
-                                        <i class="fa-solid fa-comments"></i>
-                                    </span>
-                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        <strong class="text-slate-900 dark:text-white">GenAI Support Assistant:</strong> Retrieval-Augmented Generation (RAG) system built with ChromaDB, LangGraph, and FastAPI for context-aware, policy-based responses.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Tech Stack Tags -->
-                            <div class="pt-3 flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Python</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">LangGraph</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">FastAPI</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">ChromaDB</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">SQLite</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Scikit-learn</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Pandas</span>
-                            </div>
+                        <div class="flex items-start gap-3">
+                            <span class="mt-1 w-6 h-6 rounded-lg bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0 text-xs">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </span>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong class="text-slate-900 dark:text-white">Responsive UI &amp; Visual Experience:</strong> Designed an intuitive interface with destination-focused storytelling, rich imagery, and mobile-first responsive layouts to enhance travel browsing.
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Card Actions Footer -->
-                    <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-                        <button onclick="openProjectModal('zepto')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition-all">
-                            <i class="fa-solid fa-diagram-project"></i>
-                            <span>Architecture Details</span>
-                        </button>
-                        <a href="https://github.com/sirikidevicharanteja-123/zepto-data-ai-capstone" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
-                            <i class="fa-brands fa-github"></i>
-                            <span>Source Code</span>
-                        </a>
+                    <div class="pt-3 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">HTML5</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">CSS3</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Bootstrap</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Responsive Design</span>
                     </div>
-                </article>
-
-                <!-- Project 2: Tourism Hub -->
-                <article class="flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10 transition-all overflow-hidden">
-                    <div>
-                        <!-- Decorative Visual Header -->
-                        <div class="relative h-48 bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950 p-6 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-500/20 blur-2xl"></div>
-                            <div class="absolute right-6 bottom-4 text-cyan-400/20 text-7xl">
-                                <i class="fa-solid fa-earth-asia"></i>
-                            </div>
-                            <div class="flex items-center justify-between relative z-10">
-                                <span class="px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-mono">
-                                    Frontend Web Platform
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-slate-950/60 text-slate-300 text-xs font-mono">
-                                    07/2025 &ndash; 08/2025
-                                </span>
-                            </div>
-                            <div class="relative z-10">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                                    Tourism Hub
-                                </h3>
-                                <p class="text-xs sm:text-sm text-cyan-200/90 mt-1">
-                                    Travel Destination Exploration Web Platform
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Highlights -->
-                        <div class="p-6 sm:p-7 space-y-4">
-                            <div class="space-y-3">
-                                <div class="flex items-start gap-3">
-                                    <span class="mt-1 w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 text-xs">
-                                        <i class="fa-solid fa-map-location-dot"></i>
-                                    </span>
-                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        <strong class="text-slate-900 dark:text-white">Destination Discovery:</strong> Developed a responsive tourism website showcasing popular travel destinations and curated tourist attractions.
-                                    </p>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="mt-1 w-6 h-6 rounded-lg bg-teal-500/15 text-teal-500 flex items-center justify-center shrink-0 text-xs">
-                                        <i class="fa-solid fa-mobile-screen-button"></i>
-                                    </span>
-                                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        <strong class="text-slate-900 dark:text-white">Responsive UI &amp; Visual Experience:</strong> Designed an intuitive interface with destination-focused storytelling, rich imagery, and mobile-first responsive layouts to enhance travel browsing.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Tech Stack Tags -->
-                            <div class="pt-3 flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">HTML5</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">CSS3</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Bootstrap</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">Responsive Design</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Actions Footer -->
-                    <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-                        <button onclick="openProjectModal('tourism')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-medium transition-all">
-                            <i class="fa-solid fa-circle-info"></i>
-                            <span>Project Overview</span>
-                        </button>
-                        <a href="https://github.com/sirikidevicharanteja-123/Tourism-Hub" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
-                            <i class="fa-brands fa-github"></i>
-                            <span>Source Code</span>
-                        </a>
-                    </div>
-                </article>
+                </div>
             </div>
-        </section>
+
+            <div class="px-6 sm:px-7 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="openProjectModal('tourism')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-medium transition-all">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Project Overview</span>
+                </button>
+                <a href="https://github.com/sirikidevicharanteja-123/Tourism-Hub" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Source Code</span>
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
 
         <!-- ==================== EDUCATION, CERTIFICATIONS & TRAINING ==================== -->
         <section id="education" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
@@ -819,6 +848,7 @@
 
                     <!-- Interactive Quick Message Form -->
                     <div class="lg:col-span-7">
+                        
                         <form id="contact-form" class="space-y-4 p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
                             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Send a Quick Message</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -898,6 +928,7 @@
 
     <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
     <script>
+        document.documentElement.classList.add('js-enabled');
         // 1. Dark / Light Theme Toggle
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
@@ -973,38 +1004,65 @@
             }, 3200);
         }
 
-        // 5. One-Click Copy Email (using document.execCommand for reliable iframe compatibility)
+        // 5. One-Click Copy Email
         const copyEmailBtn = document.getElementById('copy-email-btn');
         const clipboardHelper = document.getElementById('clipboard-helper');
 
-        copyEmailBtn.addEventListener('click', () => {
+        copyEmailBtn.addEventListener('click', async () => {
             const email = 'sirikidevicharanteja@gmail.com';
-            clipboardHelper.value = email;
-            clipboardHelper.select();
+
             try {
-                document.execCommand('copy');
-                showToast('Email copied: sirikidevicharanteja@gmail.com');
-            } catch (err) {
-                showToast('Email: sirikidevicharanteja@gmail.com');
+                await navigator.clipboard.writeText(email);
+                showToast('Email copied to clipboard!');
+            } catch (error) {
+                clipboardHelper.value = email;
+                clipboardHelper.removeAttribute('aria-hidden');
+                clipboardHelper.classList.remove('sr-only');
+
+                clipboardHelper.focus();
+                clipboardHelper.select();
+
+                const copied = document.execCommand('copy');
+
+                clipboardHelper.classList.add('sr-only');
+                clipboardHelper.setAttribute('aria-hidden', 'true');
+
+                if (copied) {
+                    showToast('Email copied to clipboard!');
+                } else {
+                    showToast('Please copy: ' + email);
+                }
             }
         });
 
-        // 6. Contact Form Submission (Client-Side Feedback + Mailto Launch)
+        // 6. Contact Form Submission
         const contactForm = document.getElementById('contact-form');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
             const name = document.getElementById('sender-name').value.trim();
             const email = document.getElementById('sender-email').value.trim();
             const subject = document.getElementById('sender-subject').value.trim();
             const message = document.getElementById('sender-message').value.trim();
 
-            showToast('Opening your email client to send message...');
-            const mailtoUrl = `mailto:sirikidevicharanteja@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hi Charan,\n\n${message}\n\nBest regards,\n${name} (${email})`)}`;
-            setTimeout(() => {
-                window.location.href = mailtoUrl;
-            }, 500);
-        });
+            if (!name || !email || !subject || !message) {
+                showToast('Please complete all fields.');
+                return;
+            }
 
+            const emailBody =
+                `Hi Charan,\n\n${message}\n\nBest regards,\n${name}\n${email}`;
+
+            const mailtoUrl =
+                'mailto:sirikidevicharanteja@gmail.com' +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(emailBody);
+
+            showToast('Opening your email application...');
+
+            window.location.href = mailtoUrl;
+            });
         // 7. Project Architecture Detail Modal
         const projectDetails = {
             zepto: {
