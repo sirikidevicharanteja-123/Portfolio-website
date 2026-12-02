@@ -444,6 +444,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
     background: linear-gradient(180deg, transparent 55%, rgba(5, 8, 18, 0.82) 100%);
     pointer-events: none;
 }
+.photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--btn-from), var(--btn-to));
+}
 .photo-caption {
     position: absolute;
     left: 1.1rem;
@@ -497,7 +508,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem; }
-.span-3 { grid-column: span 3; }
+.span-3 { grid-column: span 3; align-self: start; }
 .span-2 { grid-column: span 2; }
 
 .skill-card {
@@ -510,6 +521,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skill-card:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: var(--shadow); }
 .skill-card h3 { font-size: 1.2rem; }
 .skill-note { margin: 0.35rem 0 1.15rem; font-size: 0.95rem; color: var(--muted); }
+
+.tag-group-title { margin: 1.1rem 0 0.55rem; font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--accent-ink); }
+.skill-note + .tags { margin-top: 0; }
+.cert-date { margin-top: 0.35rem; }
 
 .skill-card.is-ai {
     background:
@@ -581,6 +596,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .module h4 { font-size: 1.02rem; margin-bottom: 0.3rem; }
 .module p { font-size: 0.95rem; color: var(--muted); line-height: 1.55; }
 
+/* Projects 2 and 3 (card grid) */
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.project-grid .project + .project { margin-top: 0; }
+.project-grid + .project { margin-top: 1.5rem; }
+.project-card { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.5vw, 2.25rem); }
+.project-card h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.project-card .project-actions { margin-top: auto; padding-top: 1.6rem; }
+.project-card .tags { margin-top: 1.3rem; }
+.project-featured .project-text { max-width: 56ch; }
+.project-featured h3 { max-width: 24ch; }
+
 /* Education timeline */
 .timeline { position: relative; display: grid; gap: 1.1rem; padding-left: 1.75rem; }
 .timeline::before {
@@ -632,11 +658,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cert-card:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: var(--shadow); }
 .cert-card h3 { font-size: 1.2rem; }
 .cert-feature {
-    grid-column: 1 / -1;
     background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), var(--surface) 60%);
     border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
 }
-.cert-feature h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.cert-card h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+.cert-mode { margin: 0.2rem 0 0; }
 .cert-kind { margin-bottom: 0.7rem; font-size: 0.9rem; color: var(--muted); }
 .cert-issuer { margin-top: 0.4rem; font-weight: 500; color: var(--accent-ink); }
 .cert-text { margin-top: 0.9rem; max-width: 68ch; color: var(--muted); }
@@ -829,6 +855,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
     .project-featured,
     .project-compact { grid-template-columns: 1fr; }
+    .project-grid { grid-template-columns: 1fr; }
     .contact-panel { grid-template-columns: 1fr; }
 }
 

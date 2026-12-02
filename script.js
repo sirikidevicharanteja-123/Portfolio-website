@@ -29,6 +29,26 @@
         });
     }
 
+    /* ---------- Photo fallback ----------
+       If the profile photo can't load (wrong file name or path), show a monogram instead of a broken image. */
+    var photo = document.querySelector('.photo-frame img');
+    if (photo) {
+        var showFallback = function () {
+            var frame = photo.parentNode;
+            photo.hidden = true;
+            if (!frame.querySelector('.photo-fallback')) {
+                var fb = document.createElement('span');
+                fb.className = 'photo-fallback';
+                fb.setAttribute('role', 'img');
+                fb.setAttribute('aria-label', 'Siriki Devi Charan Teja');
+                fb.textContent = 'SD';
+                frame.insertBefore(fb, photo);
+            }
+        };
+        photo.addEventListener('error', showFallback);
+        if (photo.complete && photo.naturalWidth === 0) showFallback();
+    }
+
     /* ---------- Footer year ---------- */
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -206,17 +226,41 @@
 
     /* ---------- Project details dialog ---------- */
     var projects = {
-        zepto: {
-            meta: 'Sep 2026 · Capstone AI/ML platform',
-            title: 'Zepto Data & AI Platform',
-            sub: 'End-to-end data engineering, machine learning and a GenAI support assistant.',
+        capstone: {
+            meta: '09/2026 – 10/2026 · Capstone',
+            title: 'End-to-End ML Evaluation, Data Pipeline & RAG Service (Capstone)',
             repo: 'https://github.com/sirikidevicharanteja-123/zepto-data-ai-capstone',
-            modules: [
-                { h: 'Data engineering pipeline', p: 'An automated web scraping workflow with systematic data cleaning, currency conversion and structured storage in a normalized SQLite relational database.' },
-                { h: 'Machine learning analytics', p: 'Exploratory data analysis, statistical visualizations, feature preprocessing, predictive modeling and model evaluation on the Titanic dataset.' },
-                { h: 'GenAI support assistant (RAG)', p: 'A retrieval-augmented generation assistant using ChromaDB vector embeddings, LangGraph orchestration and a FastAPI backend to give context-aware, policy-based responses.' }
+            bullets: [
+                'Compared Logistic Regression, Decision Tree and Random Forest on Titanic survival (889 cleaned rows, stratified 80/20 split) with preprocessing pipelines fitted on training data only; Random Forest led accuracy (82.0%) and F1 (0.758), Logistic Regression led ROC-AUC (0.861).',
+                'Evaluated class weighting and SMOTE on the 38/62 imbalance: recall rose from 0.69 to 0.74–0.75 at the cost of precision (0.78 to 0.72–0.74), with F1 essentially unchanged (0.734–0.735).',
+                'Tuned Random Forest with 5-fold GridSearchCV (CV F1 0.746); it scored below the default on the held-out set (80.3% vs 82.0%). Fitted a fare regression (MAE 21.14, RMSE 41.75, R² 0.35) with residual analysis; Joblib pipeline reloaded on raw input.',
+                'Built a RAG support service over 8 sample policy documents (all-MiniLM-L6-v2, ChromaDB, top-3) with a LangGraph keyword router and a FastAPI /ask endpoint (Pydantic-validated answers, source IDs, Dockerfile); generation is a deterministic mock with no LLM call.',
+                'Scraped 73 books into a two-table SQLite schema (pandas cleaning; joins, subqueries, GROUP BY/HAVING).'
             ],
-            stack: ['Python', 'LangGraph', 'FastAPI', 'ChromaDB', 'SQLite', 'Scikit-learn', 'pandas']
+            stack: ['Python', 'scikit-learn', 'imbalanced-learn', 'pandas', 'SQLite', 'ChromaDB', 'LangGraph', 'FastAPI', 'Docker']
+        },
+        rag: {
+            meta: '10/2026 – 11/2026 · Generative AI',
+            title: 'RAG Assistant: Document-Grounded Question Answering System',
+            repo: 'https://github.com/sirikidevicharanteja-123/RAG-Assistant',
+            bullets: [
+                'Built a document-grounded RAG pipeline using Sentence Transformers and ChromaDB for semantic retrieval, with source-aware context and Groq-powered answer generation.',
+                'Implemented relevance-based answerability checks, unsupported-query abstention, and prompt-injection safeguards to improve response reliability.',
+                'Developed FastAPI endpoints for querying the knowledge base and health checks, with Pydantic request validation and a LangGraph-based support-ticket routing example.',
+                'Evaluated retrieval and answerability on a 35-case labeled development set: 28/29 Hit Rate@3 (96.6%) and 97.1% answerability accuracy; added automated tests, with 27 tests passing.'
+            ],
+            stack: ['Python', 'Sentence Transformers', 'ChromaDB', 'Groq API', 'FastAPI', 'LangGraph', 'Pydantic']
+        },
+        flowervision: {
+            meta: '11/2026 – 12/2026 · Deep learning',
+            title: 'FlowerVision AI: Deep Learning-Based Flower Classification',
+            repo: 'https://github.com/sirikidevicharanteja-123/FlowerVisionAI',
+            bullets: [
+                'Developed a five-class flower image classifier using MobileNetV2 transfer learning in TensorFlow/Keras.',
+                'Achieved 90.74% test accuracy on 551 held-out images, evaluated with precision, recall, F1-score, and a confusion matrix.',
+                'Built a Streamlit interface for image upload, species prediction, and class-wise confidence visualization.'
+            ],
+            stack: ['Python', 'TensorFlow', 'Keras', 'CNN', 'MobileNetV2', 'Transfer Learning', 'Streamlit']
         },
         tourism: {
             meta: 'Jul – Aug 2025 · Web development',
@@ -246,15 +290,21 @@
 
         document.getElementById('dialog-meta').textContent = data.meta;
         document.getElementById('dialog-title').textContent = data.title;
-        document.getElementById('dialog-sub').textContent = data.sub;
+        var subEl = document.getElementById('dialog-sub');
+        subEl.textContent = data.sub || '';
+        subEl.hidden = !data.sub;
         document.getElementById('dialog-repo').setAttribute('href', data.repo);
 
         var modules = document.getElementById('dialog-modules');
         modules.textContent = '';
-        data.modules.forEach(function (m) {
+        (data.bullets || data.modules).forEach(function (m) {
             var li = document.createElement('li');
-            li.appendChild(el('h4', m.h));
-            li.appendChild(el('p', m.p));
+            if (typeof m === 'string') {
+                li.appendChild(el('p', m));
+            } else {
+                li.appendChild(el('h4', m.h));
+                li.appendChild(el('p', m.p));
+            }
             modules.appendChild(li);
         });
 
